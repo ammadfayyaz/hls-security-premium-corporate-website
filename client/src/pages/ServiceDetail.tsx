@@ -179,6 +179,7 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
             ctaText="Request Service"
             formName={`${service.title} Request`}
             defaultServiceInterest={landing.slug}
+            formType="Service Inquiry"
           />
         </div>
       </section>

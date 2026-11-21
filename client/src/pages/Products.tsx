@@ -134,6 +134,7 @@ export default function Products() {
             subtitle="Select your requirements and we'll prepare a custom response."
             ctaText="Request Quote"
             whatsappProductName="HLS security products"
+            formType="Quote Request"
           />
         </div>
       </section>

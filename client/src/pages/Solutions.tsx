@@ -241,6 +241,7 @@ export default function Solutions() {
                 subtitle="Schedule your assessment today."
                 ctaText="Book Free Assessment"
                 formName="Free Risk Assessment"
+                formType="Quote Request"
               />
             </div>
           </div>

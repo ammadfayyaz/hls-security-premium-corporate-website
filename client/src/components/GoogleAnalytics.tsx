@@ -1,9 +1,11 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { trackGAEvent } from "@/lib/analytics";
+import { installContactClickTracking } from "@/lib/conversions";
 
 export default function GoogleAnalytics() {
   const [location] = useLocation();
+  useEffect(() => installContactClickTracking(), []);
   useEffect(() => {
     let active = true;
     queueMicrotask(() => {

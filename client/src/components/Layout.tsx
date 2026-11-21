@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Phone, MessageCircle, ChevronUp, ChevronDown } from "lucide-react";
 import { submitInquiry } from "@/lib/inquiry";
-import { trackWhatsAppClick } from "@/lib/analytics";
+import { analyticsPageLocation, trackGenerateLead } from "@/lib/conversions";
 import { productCategoryRoutes, serviceRoutes } from "@/lib/landingPages";
 
 /**
@@ -52,10 +52,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const handleNewsletterSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!event.currentTarget.checkValidity()) { event.currentTarget.reportValidity(); return; }
     if (newsletterLoading || newsletterSubmitted || newsletterSubmissionLock.current) return;
     newsletterSubmissionLock.current = true;
     setNewsletterLoading(true);
     setNewsletterError("");
+    const submissionToken = {};
+    const leadContext = { formName: "Newsletter Subscription", formType: "General Inquiry" as const, pageLocation: analyticsPageLocation() };
 
     try {
       await submitInquiry({
@@ -63,6 +66,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         pageUrl: window.location.href,
         fields: { Email: newsletterEmail },
       });
+      trackGenerateLead(leadContext, submissionToken);
       setNewsletterLoading(false);
       setNewsletterSubmitted(true);
     } catch {
@@ -363,7 +367,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <h4 className="font-display text-lg font-semibold text-white mb-1">Stay Security-Informed</h4>
               <p className="text-sm text-gray-400">Get security tips, threat alerts, and HLS updates.</p>
             </div>
-            <form onSubmit={handleNewsletterSubmit} className="flex gap-2 w-full md:w-auto">
+            <form onSubmit={handleNewsletterSubmit} data-tracking-form-name="Newsletter Subscription" data-tracking-form-type="General Inquiry" data-tracking-handler="inquiry" className="flex gap-2 w-full md:w-auto">
               <input
                 name="email"
                 type="email"
@@ -419,7 +423,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           href="https://wa.me/923001457911"
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackWhatsAppClick("floating_button")}
+          data-tracking-location="Floating Button"
+          data-tracking-source="floating_button"
           className="w-12 h-12 rounded-full bg-[#25D366] flex items-center justify-center text-white shadow-lg shadow-[#25D366]/30 hover:scale-110 transition-transform duration-200"
           aria-label="WhatsApp"
         >
@@ -427,6 +432,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </a>
         <a
           href="tel:042111457911"
+          data-tracking-location="Floating Button"
           className="w-12 h-12 rounded-full btn-gradient flex items-center justify-center text-white shadow-lg shadow-[#CC0000]/30 hover:scale-110 transition-transform duration-200"
           aria-label="Call us"
         >
