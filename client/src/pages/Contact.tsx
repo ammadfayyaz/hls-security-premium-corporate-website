@@ -5,7 +5,6 @@ import {
 } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import LeadForm from "@/components/LeadForm";
-import { trackWhatsAppClick } from "@/lib/analytics";
 import SEO from "@/components/SEO";
 
 /**
@@ -50,7 +49,8 @@ export default function Contact() {
               href="https://wa.me/923001457911"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick("contact_hero")}
+              data-tracking-location="Contact Page — Hero"
+              data-tracking-source="contact_hero"
               aria-label="Chat with an HLS Security expert on WhatsApp"
               className="btn-gradient mt-7 inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl text-white text-sm font-heading font-semibold shadow-lg shadow-[#CC0000]/20 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0B0B]"
             >
@@ -77,7 +77,7 @@ export default function Contact() {
                 <Phone className="w-6 h-6 text-[#CC0000]" />
               </div>
               <h3 className="font-heading text-sm font-semibold text-white uppercase tracking-wider mb-2">Phone</h3>
-              <a href="tel:042111457911" className="text-lg text-gray-300 hover:text-[#CC0000] transition-colors">
+              <a href="tel:042111457911" data-tracking-location="Contact Page — Phone Card" className="text-lg text-gray-300 hover:text-[#CC0000] transition-colors">
                 042-111-457-911
               </a>
               <p className="text-xs text-gray-500 mt-1">24/7 Support Line</p>
@@ -113,7 +113,7 @@ export default function Contact() {
                 <MessageCircle className="w-6 h-6 text-[#25D366]" />
               </div>
               <h3 className="font-heading text-sm font-semibold text-white uppercase tracking-wider mb-2">WhatsApp</h3>
-              <a href="https://wa.me/923001457911" target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick("contact_card")} className="text-lg text-gray-300 hover:text-[#25D366] transition-colors">
+              <a href="https://wa.me/923001457911" target="_blank" rel="noopener noreferrer" data-tracking-location="Contact Page — WhatsApp Card" data-tracking-source="contact_card" className="text-lg text-gray-300 hover:text-[#25D366] transition-colors">
                 Chat with us
               </a>
               <p className="text-xs text-gray-500 mt-1">Quick messaging</p>
@@ -131,7 +131,7 @@ export default function Contact() {
                 <AlertCircle className="w-6 h-6 text-red-400" />
               </div>
               <h3 className="font-heading text-sm font-semibold text-white uppercase tracking-wider mb-2">Emergency</h3>
-              <a href="tel:+9242111457911" className="text-lg text-gray-300 hover:text-red-400 transition-colors">
+              <a href="tel:+9242111457911" data-tracking-location="Contact Page — Emergency Card" className="text-lg text-gray-300 hover:text-red-400 transition-colors">
                 042-111-457-911
               </a>
               <p className="text-xs text-gray-500 mt-1">Immediate response</p>
@@ -168,6 +168,7 @@ export default function Contact() {
               subtitle="Schedule a free on-site security assessment."
               ctaText="Book Site Survey"
               formName="Site Survey"
+              formType="Quote Request"
             />
           </div>
         </div>
@@ -253,6 +254,9 @@ export default function Contact() {
               subtitle="Fill out the form and our team will get back to you within 24 hours."
               ctaText="Send Message"
               formName="Contact — Send Us a Message"
+              conversionFormName="Contact Page Form"
+              formType="General Inquiry"
+              validateTelephone
             />
           </div>
         </div>

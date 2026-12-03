@@ -4,7 +4,7 @@ import CTASection from "@/components/CTASection";
 import LeadForm from "@/components/LeadForm";
 import SEO from "@/components/SEO";
 import { getProductQuoteWhatsAppUrl } from "@/lib/whatsapp";
-import { trackQuoteRequest, trackWhatsAppClick } from "@/lib/analytics";
+import { trackQuoteRequest } from "@/lib/analytics";
 import { getProductCategoryBySlug } from "@/lib/landingPages";
 import {
   Breadcrumbs,
@@ -59,10 +59,10 @@ export default function ProductCategoryPage({
               href={getProductQuoteWhatsAppUrl(quoteName)}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => {
-                trackWhatsAppClick("product_category_hero", quoteName);
-                trackQuoteRequest("product_category_hero", quoteName);
-              }}
+              data-tracking-location="Product Page — Hero"
+              data-tracking-source="product_category_hero"
+              data-tracking-product={quoteName}
+              onClick={() => trackQuoteRequest("product_category_hero", quoteName)}
               className="btn-gradient inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-heading font-semibold"
             >
               Request a Quote <ArrowRight className="w-4 h-4" />
@@ -188,10 +188,10 @@ export default function ProductCategoryPage({
                     href={getProductQuoteWhatsAppUrl(product.name)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => {
-                      trackWhatsAppClick("product_category_card", product.name);
-                      trackQuoteRequest("product_category_card", product.name);
-                    }}
+                    data-tracking-location="Product Page — Product Card"
+                    data-tracking-source="product_category_card"
+                    data-tracking-product={product.name}
+                    onClick={() => trackQuoteRequest("product_category_card", product.name)}
                     className="inline-flex items-center gap-1 text-sm font-heading font-semibold text-[#CC0000] hover:text-[#E60000]"
                   >
                     Request Quote <ArrowRight className="w-4 h-4" />
@@ -238,6 +238,7 @@ export default function ProductCategoryPage({
             subtitle="Share your requirements and we’ll help you plan the right solution."
             ctaText="Request Quote"
             whatsappProductName={quoteName}
+            formType="Quote Request"
           />
         </div>
       </section>

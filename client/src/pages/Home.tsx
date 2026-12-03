@@ -459,7 +459,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <LeadForm formName="Homepage — Free Security Assessment" />
+            <LeadForm formName="Homepage — Free Security Assessment" formType="Quote Request" />
           </div>
         </div>
       </section>

@@ -44,6 +44,8 @@ export function trackGAEvent(
         product_name: undefined,
         method: undefined,
         form_name: undefined,
+        form_type: undefined,
+        button_location: undefined,
         page_title: undefined,
         page_location: undefined,
         page_path: undefined,

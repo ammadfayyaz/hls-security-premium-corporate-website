@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Calendar } from "lucide-react";
-import { trackQuoteRequest, trackWhatsAppClick } from "@/lib/analytics";
+import { trackQuoteRequest } from "@/lib/analytics";
 
 interface CTASectionProps {
   headline?: string;
@@ -56,9 +56,11 @@ export default function CTASection({
               href={primaryHref}
               target={primaryExternal ? "_blank" : undefined}
               rel={primaryExternal ? "noopener noreferrer" : undefined}
+              data-tracking-location={whatsappProductName ? "Product Page — Consultation CTA" : undefined}
+              data-tracking-source={whatsappProductName ? "product_consultation_cta" : undefined}
+              data-tracking-product={whatsappProductName}
               onClick={() => {
                 if (!primaryExternal || !whatsappProductName) return;
-                trackWhatsAppClick("product_consultation_cta", whatsappProductName);
                 trackQuoteRequest("product_consultation_cta", whatsappProductName);
               }}
               className="btn-gradient inline-flex items-center gap-2 px-8 py-4 rounded-xl text-white text-base font-heading font-semibold group"
@@ -69,6 +71,7 @@ export default function CTASection({
             </a>
             <a
               href="tel:042111457911"
+              data-tracking-location="Consultation CTA"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-xl glass text-white text-base font-heading font-semibold hover:border-[#CC0000]/30 transition-all duration-200"
             >
               {secondaryButtonText}

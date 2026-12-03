@@ -6,8 +6,8 @@ import { submitInquiry } from "@/lib/inquiry";
 import {
   trackContactFormSubmit,
   trackQuoteRequest,
-  trackWhatsAppClick,
 } from "@/lib/analytics";
+import { analyticsPageLocation, trackGenerateLead, trackWhatsAppInteraction, type LeadFormType } from "@/lib/conversions";
 
 interface LeadFormProps {
   variant?: "card" | "inline";
@@ -17,6 +17,9 @@ interface LeadFormProps {
   whatsappProductName?: string;
   formName?: string;
   defaultServiceInterest?: string;
+  formType?: LeadFormType;
+  conversionFormName?: string;
+  validateTelephone?: boolean;
 }
 
 /**
@@ -31,6 +34,9 @@ export default function LeadForm({
   whatsappProductName,
   formName = title,
   defaultServiceInterest = "",
+  formType = "General Inquiry",
+  conversionFormName = formName,
+  validateTelephone = false,
 }: LeadFormProps) {
   const formId = useId();
   const [submitted, setSubmitted] = useState(false);
@@ -40,9 +46,11 @@ export default function LeadForm({
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
 
     if (whatsappProductName) {
-      trackWhatsAppClick("product_quote_form", whatsappProductName);
+      trackWhatsAppInteraction("Product Page — Quote Form", "product_quote_form", whatsappProductName);
       trackQuoteRequest("product_quote_form", whatsappProductName);
       window.open(
         getProductQuoteWhatsAppUrl(whatsappProductName),
@@ -57,7 +65,8 @@ export default function LeadForm({
     setLoading(true);
     setSubmitError("");
 
-    const form = e.currentTarget;
+    const submissionToken = {};
+    const leadContext = { formName: conversionFormName, formType, pageLocation: analyticsPageLocation() };
     const formData = new FormData(form);
     const propertyType = form.elements.namedItem(
       "propertyType"
@@ -81,6 +90,7 @@ export default function LeadForm({
           Message: String(formData.get("message") ?? ""),
         },
       });
+      trackGenerateLead(leadContext, submissionToken);
       trackContactFormSubmit(formName);
       setLoading(false);
       setSubmitted(true);
@@ -114,7 +124,7 @@ export default function LeadForm({
           </p>
         </motion.div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} data-tracking-form-name={conversionFormName} data-tracking-form-type={whatsappProductName ? "Quote Request" : formType} data-tracking-handler={whatsappProductName ? "whatsapp" : "inquiry"} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
@@ -144,6 +154,7 @@ export default function LeadForm({
                 name="phone"
                 type="tel"
                 required
+                pattern={validateTelephone ? "(?=(?:\\D*\\d){7,15}\\D*$)\\+?[0-9][0-9\\s\\(\\)\\-]*" : undefined}
                 placeholder="+1 (555) 000-0000"
                 className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-[#CC0000]/50 focus:ring-1 focus:ring-[#CC0000]/30 transition-all"
               />

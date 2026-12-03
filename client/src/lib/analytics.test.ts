@@ -117,6 +117,8 @@ describe("tracking analytics runtime", () => {
     expect(push).toHaveBeenNthCalledWith(1, {
       method: undefined,
       form_name: undefined,
+      form_type: undefined,
+      button_location: undefined,
       page_title: undefined,
       page_location: undefined,
       page_path: undefined,
@@ -127,6 +129,8 @@ describe("tracking analytics runtime", () => {
     expect(push).toHaveBeenNthCalledWith(2, {
       method: "whatsapp",
       form_name: undefined,
+      form_type: undefined,
+      button_location: undefined,
       page_title: undefined,
       page_location: undefined,
       page_path: undefined,
@@ -146,6 +150,8 @@ describe("tracking analytics runtime", () => {
     expect(push).toHaveBeenCalledWith({
       method: undefined,
       form_name: undefined,
+      form_type: undefined,
+      button_location: undefined,
       page_title: undefined,
       page_location: undefined,
       page_path: undefined,

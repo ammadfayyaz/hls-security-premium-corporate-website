@@ -115,6 +115,7 @@ export default function Services() {
             subtitle="Tell us what service you need and we'll get back to you."
             ctaText="Request Service"
             formName="Service Request"
+            formType="Service Inquiry"
           />
         </div>
       </section>
