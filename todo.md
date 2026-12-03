@@ -191,7 +191,7 @@
 - [x] Verify desktop/mobile screenshots and one fresh desktop lab LCP observation (700ms; not field Core Web Vitals).
 - [x] Prepare the existing Netlify build workflow without modifying Netlify configuration or deploying production.
 - [x] Verify all 18 live URLs, sitemap, safe slash aliases, metadata, and real noindex 404s after publication; repair Netlify's unsupported normalized self-redirects.
-- [ ] Owner-side follow-up: Search Console URL inspection and field LCP, INP, and CLS assessment remain separate external checks.
+- [x] Document the owner-side follow-up: Search Console URL inspection and field LCP, INP, and CLS assessment have not been performed and remain separate external checks.
 
 ## Settings-managed GA4 and GTM
 
@@ -206,3 +206,14 @@
 - [x] Add both public identifiers to the existing Netlify project's Production environment without altering email credentials, other variables, domains, or build settings.
 - [x] Confirm all three conversion events in the correct GA4 Realtime property and complete GitHub synchronization and Netlify production checks.
 - [x] Repeat real Google request QA on the live primary domain, with HTTP 204 acceptance and correct event/title/context counts, and validate all 18 public direct URLs and slash aliases.
+
+## .pk SEO Canonical Migration — 3 December 2026
+
+- [x] Migrate the shared canonical, Open Graph, schema, sitemap, and robots origins to the requested www .pk domain while preserving all 18 page paths.
+- [x] Strengthen source/build/live regression checks and pass 164 tests, TypeScript, production build, 18 local HTTP checks, and 36 local desktop/mobile render checks.
+- [x] Preserve all 15 existing conversion-tracking files byte-for-byte and leave UI, content, assets, forms, routing, redirects, and domain configuration unchanged.
+- [x] Reconcile already-published tracking history without overwriting files and save implementation checkpoint c7dcfbdb.
+- [x] Verify GitHub synchronization and automatic Netlify production deployment 6b1130911e9dd1f1d324641e for the exact implementation commit.
+- [x] Verify 18 live HTTP pages, sitemap/robots, 36 live desktop/mobile render checks, and 16 live navigation/special checks with no external conversions or inquiry sends.
+- [x] Document the unresolved existing www-to-apex redirect; live canonical URLs still do not return HTTP 200 directly. Host settings were not changed.
+- [x] Save the final user-facing report at /home/ubuntu/hls-seo-domain-20261203/HLS-SEO-Domain-Migration-Report.md, including the unperformed owner-side Search Console and field Core Web Vitals checks.
