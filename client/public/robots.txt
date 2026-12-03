@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /404
 
-Sitemap: https://www.hlssecurity.co/sitemap.xml
+Sitemap: https://www.hlssecurity.pk/sitemap.xml

@@ -34,7 +34,7 @@ describe("public XML sitemap", () => {
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
     expect(urls).toHaveLength(18);
     expect(new Set(urls).size).toBe(urls.length);
-    expect(urls.every(url => url.startsWith("https://www.hlssecurity.co/"))).toBe(true);
+    expect(urls.every(url => url.startsWith("https://www.hlssecurity.pk/"))).toBe(true);
     expect(urls.some(url => /localhost|\/404|\/api|\/test|\/admin|\?/.test(url))).toBe(false);
     expect(xml).not.toContain("<priority>");
     expect(xml).not.toContain("<lastmod>");

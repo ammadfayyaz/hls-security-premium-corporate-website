@@ -12,7 +12,7 @@ const routes = publicRoutes(app, name =>
   readFileSync(path.join(source, `${name}.tsx`), "utf8")
 );
 const baseHtml = readFileSync(path.join(output, "index.html"), "utf8");
-const origin = "https://www.hlssecurity.co";
+const origin = "https://www.hlssecurity.pk";
 const rendererPath = path.join(root, "dist/.prerender.mjs");
 await build({
   entryPoints: [path.join(root, "scripts/prerender.tsx")],

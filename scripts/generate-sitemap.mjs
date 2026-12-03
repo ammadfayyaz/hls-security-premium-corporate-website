@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const origin = "https://www.hlssecurity.co";
+const origin = "https://www.hlssecurity.pk";
 
 /** Only explicit routes count; Wouter's catch-all and 404 are not indexable pages. */
 export function publicRoutes(appSource, readPage) {
